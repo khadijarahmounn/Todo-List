@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <main class="app">
+        <h1>My to-do list</h1>
+
+        <div class="add-row">
+            <input type="text" id="tache" placeholder="New task" autocomplete="on">
+            <button type="button" id="ajouter" aria-label="Ajouter la tâche">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+
+        <div id="message" role="status" aria-live="polite"></div>
+
+        <ul id="liste"></ul>
+    </main>
+
+    <script>
+        const liste = document.querySelector("#liste");
+        const btnAdd = document.querySelector("#ajouter");
+        const tacheAdd = document.querySelector("#tache");
+        const message = document.querySelector("#message");
+
+        let messageTimer;
+
+        function showMessage(text, isError = false) {
+            message.textContent = text;
+            message.classList.toggle("error", isError);
+            message.classList.add("show");
+            clearTimeout(messageTimer);
+            messageTimer = setTimeout(() => message.classList.remove("show"), 2500);
+        }
+
+        function lireTasks() {
+            try {
+                return JSON.parse(localStorage.getItem("tasks")) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveTasks(tasks) {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function ReadTask() {
+            liste.innerHTML = "";
+            const tasks = lireTasks();
+
+            if (tasks.length === 0) {
+                const empty = document.createElement("li");
+                empty.className = "empty";
+                empty.textContent = "No tasks yet. Add one!";
+                liste.appendChild(empty);
+                return;
+            }
+
+            tasks.forEach((element, index) => {
+                const li = document.createElement("li");
+                if (element.termine) li.classList.add("done");
+
+                const span = document.createElement("span");
+                span.textContent = element.texte;
+
+                const btnDon = document.createElement("button");
+                btnDon.className = "icon-btn btn-done";
+                btnDon.setAttribute("aria-label", "Task added");
+                btnDon.innerHTML = '<i class="fa-regular fa-circle-check"></i>';
+                btnDon.addEventListener("click", () => {
+                    const tasks = lireTasks();
+                    tasks[index].termine = !tasks[index].termine;
+                    saveTasks(tasks);
+                    ReadTask();
+                    if (tasks[index].termine) showMessage("Well done, task completed!");
+                });
+
+                const butDel = document.createElement("button");
+                butDel.className = "icon-btn delet";
+                butDel.setAttribute("aria-label", "Task deleted");
+                butDel.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                butDel.addEventListener("click", () => {
+                    const tasks = lireTasks();
+                    tasks.splice(index, 1);
+                    saveTasks(tasks);
+                    ReadTask();
+                    showMessage("Task deleted");
+                });
+
+                li.append(span, btnDon, butDel);
+                liste.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            const input = tacheAdd.value.trim();
+            if (input === "") {
+                showMessage("Write a task before adding it", true);
+                return;
+            }
+            const tasks = lireTasks();
+            tasks.push({ texte: input, termine: false });
+            saveTasks(tasks);
+            ReadTask();
+            tacheAdd.value = "";
+            tacheAdd.focus();
+            showMessage("Task added");
+        }
+
+        btnAdd.addEventListener("click", addTask);
+
+        tacheAdd.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") addTask();
+        });
+
+        ReadTask();
+    </script>
+</body>
+</html>

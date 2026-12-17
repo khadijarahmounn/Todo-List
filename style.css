@@ -1,0 +1,146 @@
+ 
+        :root {
+            --bg: #f3efe6;
+            --card: #ffffff;
+            --text: #1f2933;
+            --muted: #8a94a0;
+            --line: #e6e1d6;
+            --accent: #46bd9d;
+            --accent-dark: #245647;
+            --danger: #c0392b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            margin-top: 10px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 48px 16px;
+            background: var(--bg) url("imgs/background.jpg") no-repeat right center / cover fixed;
+            color: var(--text);
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 460px;
+            align-self: flex-start;
+            padding: 24px;
+            background: rgba(255, 255, 255, .72);
+            backdrop-filter: blur(6px);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(60, 40, 20, .12);
+
+        }
+
+        h1 {
+            margin: 0 0 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        #tache {
+            flex: 1;
+            padding: 12px 14px;
+            font-size: 1rem;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            background: var(--card);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        #tache:focus { border-color: var(--accent); }
+
+        #ajouter {
+            width: 48px;
+            border: none;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        #ajouter:hover { background: var(--accent-dark); }
+
+        /* Message area (replaces alert) */
+        #message {
+            min-height: 22px;
+            margin: 10px 2px 0;
+            font-size: .9rem;
+            color: var(--accent);
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity .25s, transform .25s;
+        }
+
+        #message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #message.error { color: var(--danger); }
+
+        #liste {
+            list-style: none;
+            margin: 16px 0 0;
+            padding: 0;
+        }
+
+        #liste li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        #liste li span {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        #liste li.done span {
+            color: var(--muted);
+            text-decoration: line-through;
+            text-decoration-color: var(--accent);
+        }
+
+        .icon-btn {
+            border: none;
+            background: transparent;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 6px;
+            transition: background .2s;
+        }
+
+        .btn-done { color: var(--accent); }
+        .btn-done:hover { background: #e4f0ec; }
+        .delet { color: var(--danger); }
+        .delet:hover { background: #f8e3e0; }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 24px 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    
